@@ -1,62 +1,53 @@
+
+
+
 "use client";
-import { motion } from "framer-motion";
 import Image from "next/image";
 import Link from "next/link";
-
-const fadeIn = {
-  hidden: { opacity: 0, y: 40 },
-  visible: { opacity: 1, y: 0, transition: { duration: 0.7, ease: "easeOut" } },
-};
+import { useTranslations } from "next-intl";
+import {  useLocale } from "next-intl";
 
 export default function About() {
-  return (
-    <section className="bg-gray-50 py-20 px-6">
-      <div className="max-w-6xl mx-auto flex flex-col md:flex-row items-center gap-10">
-        
-        {/* Left Side - Image */}
-        <motion.div
-          className="md:w-1/2"
-          variants={fadeIn}
-          initial="hidden"
-          whileInView="visible"
-          viewport={{ once: true, amount: 0.3 }}
-        >
-          <Image
-            src="/assets/mission.png" 
-            alt="About us"
-            width={500}
-            height={600}
-            className="rounded-xl shadow-lg object-contain"
-          />
-        </motion.div>
+  const t = useTranslations("home.about");
+  const currentLocale = useLocale();
 
-        {/* Right Side - Text */}
-        <motion.div
-          className="md:w-1/2"
-          variants={fadeIn}
-          initial="hidden"
-          whileInView="visible"
-          viewport={{ once: true, amount: 0.3 }}
-        >
-          <h2 className="text-4xl font-bold text-[#2F5F48] mb-6">
-            Our Mission
-          </h2>
-          <p className="text-gray-700 text-lg leading-relaxed mb-4">
-               We aim to revolutionize farming by empowering farmers with AI-driven 
-          disease detection for wheat and cotton. Our goal is to help farmers 
-          protect crops, reduce losses, and increase productivity with smart, 
-          accessible technology.
-          </p>
-             <Link href="/about">
-          <motion.button
-            whileHover={{ scale: 1.05 }}
-            whileTap={{ scale: 0.95 }}
-            className="bg-[#2F5F48] text-white px-6 py-3 rounded-lg shadow-lg font-semibold"
-          >
-            Learn More
-          </motion.button>
-        </Link>
-        </motion.div>
+  return (
+    <section className="w-full bg-white px-6 py-10">
+      {/* Heading */}
+      <div className="text-center">
+        <h1 className="text-4xl font-bold text-[#2F5F48]">
+          {t("title")}
+        </h1>
+        <div className="w-16 h-1.5 rounded-md bg-[#E7EDFF] mx-auto"></div>
+      </div>
+
+      {/* Background image + overlay */}
+      <div className="relative mt-8 w-full h-[500px] rounded-2xl overflow-hidden">
+        <Image
+          src="/assets/new.jpeg"
+          alt="About Us"
+          fill
+          className="object-cover"
+          priority
+        />
+
+        {/* Overlay */}
+        <div className="absolute inset-0 bg-black/50 flex flex-col items-center justify-center text-center text-white p-6">
+          <div className="absolute max-w-4xl mx-auto inset-0 flex flex-col items-center justify-center text-center text-white px-4 sm:px-8 md:px-12 xl:px-[3.5vw]">
+            <h2 className="text-[20px] sm:text-[26px] md:text-3xl font-semibold mt-4 sm:mt-8 xl:mt-[3vw] mb-2 sm:mb-4 xl:mb-[1vw]">
+              {t("heading")}
+            </h2>
+            <p className="text-[14px] sm:text-[16px] md:text-[18px] font-medium">
+              {t("description")}
+            </p>
+            <Link
+              href={(`/${currentLocale}/about`)}
+              className="bg-[#aec597] text-black mt-6 sm:mt-8 xl:mt-[3vw] hover:bg-gray-300 text-[#1D2C57] font-medium px-6 sm:px-10 md:px-12 py-3 sm:py-4 xl:px-[3vw] xl:py-[1.5vw] rounded-full transition-all duration-300 text-[14px] sm:text-[16px] xl:text-[1.2vw]"
+            >
+              {t("buttonText")}
+            </Link>
+          </div>
+        </div>
       </div>
     </section>
   );

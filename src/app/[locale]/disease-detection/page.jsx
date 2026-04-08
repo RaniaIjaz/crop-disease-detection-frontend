@@ -1,6 +1,6 @@
 "use client";
 import Link from "next/link";
-import DiseaseDetection from "../components/Diseases/DisaeseDetetion";
+import DiseaseDetection from "../../components/Diseases/DisaeseDetetion";
 
 export default function DetectionPage() {
   return (

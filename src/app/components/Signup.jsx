@@ -24,8 +24,36 @@ export default function SignUp({ isOpen, onClose, toggleModal }) {
   const handleChange = (e) => {
     const { name, value } = e.target;
     setFormData((prev) => ({ ...prev, [name]: value }));
-  };
-  const handleSubmit = async (e) => {
+ };
+//   const handleSubmit = async (e) => {
+//   e.preventDefault();
+//   setFormSubmitted(true);
+
+//   const { userName, email, password } = formData;
+//   if (!userName || !email || !password) return;
+
+//   try {
+//     const res = await axios.post("http://localhost:8000/auth/register", {
+//       userName,
+//       email,
+//       password,
+//     });
+
+//     const { access_token, id, userName: name, email: userEmail } = res.data;
+//     dispatch(setUser({ id, userName: name, email: userEmail, token: access_token }));
+
+//     console.log("User registered & logged in:", res.data);
+
+//     onClose();
+//     router.push("/");
+//   } catch (error) {
+//     console.error("Error during registration:", error);
+//     alert(error.response?.data?.detail || "Registration failed");
+//   }
+// };
+
+
+const handleSubmit = async (e) => {
   e.preventDefault();
   setFormSubmitted(true);
 
@@ -39,10 +67,26 @@ export default function SignUp({ isOpen, onClose, toggleModal }) {
       password,
     });
 
-    const { access_token, id, userName: name, email: userEmail } = res.data;
-    dispatch(setUser({ id, userName: name, email: userEmail, token: access_token }));
+    // Debug the response
+    console.log("RAW RESPONSE:", res.data);
 
-    console.log("User registered & logged in:", res.data);
+    // Extract data safely with fallbacks
+    const responseData = res.data;
+    
+    // Handle different possible response structures
+    const token = responseData.access_token || responseData.token || responseData.data?.access_token || "";
+    const id = responseData.id || responseData.data?.id || responseData.userId || "";
+    const responseUserName = responseData.userName || responseData.name || responseData.data?.userName || userName;
+    const responseEmail = responseData.email || responseData.data?.email || email;
+
+    console.log("Extracted data:", { token, id, responseUserName, responseEmail });
+
+    dispatch(setUser({ 
+      id, 
+      userName: responseUserName, 
+      email: responseEmail, 
+      token 
+    }));
 
     onClose();
     router.push("/");
@@ -51,7 +95,6 @@ export default function SignUp({ isOpen, onClose, toggleModal }) {
     alert(error.response?.data?.detail || "Registration failed");
   }
 };
-
 
   useEffect(() => {
     const handleClickOutside = (event) => {

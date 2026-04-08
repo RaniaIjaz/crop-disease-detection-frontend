@@ -11,9 +11,10 @@ export default function HomePage() {
 
 <Hero/>
 <Work/>
-<Features/>
 <About/>
-      <section className="bg-gray-50 py-16 px-6 max-w-6xl mx-auto">
+<Features/>
+
+      {/* <section className="bg-gray-50 py-16 px-6 max-w-6xl mx-auto">
         <h2 className="text-3xl font-bold text-center text-gray-800">Quick FAQs</h2>
         <div className="mt-8 space-y-6">
           <div>
@@ -35,7 +36,7 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* Contact / Call To Action */}
+      
       <section className="bg-green-600 text-white py-16 px-6 text-center">
         <h2 className="text-3xl font-bold">Have Questions?</h2>
         <p className="mt-4 text-lg">We’d love to hear from you.</p>
@@ -47,7 +48,7 @@ export default function HomePage() {
             Contact Us
           </Link>
         </div>
-      </section>
+      </section> */}
     </main>
   );
 }

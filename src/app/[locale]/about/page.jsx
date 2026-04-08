@@ -1,6 +1,6 @@
 "use client";
 import Link from "next/link";
-import About from "../components/About/Aboutt";
+import About from "@/app/components/About/Aboutt";
 
 export default function DetectionPage() {
   return (
